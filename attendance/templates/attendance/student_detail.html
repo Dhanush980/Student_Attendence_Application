@@ -1,0 +1,23 @@
+{% extends 'attendance/base.html' %}
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow-lg border-0 rounded-4 p-4">
+        <h2 class="text-center text-primary">{{ student.name }}</h2>
+        <p><strong>Roll Number:</strong> {{ student.roll_number }}</p>
+        <p><strong>Department:</strong> {{ student.department }}</p>
+        <p><strong>Year:</strong> {{ student.year }}</p>
+
+        <hr>
+        <h4>Attendance Records</h4>
+        {% if attendance_records %}
+        <ul>
+            {% for record in attendance_records %}
+            <li>{{ record.date }} - {{ record.status }}</li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="text-muted">No attendance records yet.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
